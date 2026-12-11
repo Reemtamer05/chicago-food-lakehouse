@@ -1,0 +1,114 @@
+== Physical Plan ==
+AdaptiveSparkPlan (18)
++- TakeOrderedAndProject (17)
+   +- HashAggregate (16)
+      +- Exchange (15)
+         +- HashAggregate (14)
+            +- Project (13)
+               +- BroadcastHashJoin Inner BuildRight (12)
+                  :- Project (3)
+                  :  +- Filter (2)
+                  :     +- Scan parquet  (1)
+                  +- BroadcastExchange (11)
+                     +- SortAggregate (10)
+                        +- Sort (9)
+                           +- Exchange (8)
+                              +- SortAggregate (7)
+                                 +- Sort (6)
+                                    +- Filter (5)
+                                       +- Scan parquet  (4)
+
+
+(1) Scan parquet 
+Output [3]: [results#17441, violation_number#17444, inspection_year#17440]
+Batched: true
+Location: PreparedDeltaFileIndex [file:/home/dell/chicago-food-lakehouse/data/delta/silver_violations]
+PushedFilters: [IsNotNull(results), EqualTo(results,Fail), IsNotNull(violation_number)]
+ReadSchema: struct<results:string,violation_number:int>
+
+(2) Filter
+Input [3]: [results#17441, violation_number#17444, inspection_year#17440]
+Condition : ((isnotnull(results#17441) AND (results#17441 = Fail)) AND isnotnull(violation_number#17444))
+
+(3) Project
+Output [1]: [violation_number#17444]
+Input [3]: [results#17441, violation_number#17444, inspection_year#17440]
+
+(4) Scan parquet 
+Output [3]: [violation_number#17447, violation_description#17448, inspections_cited#17449L]
+Batched: true
+Location: PreparedDeltaFileIndex [file:/home/dell/chicago-food-lakehouse/data/delta/gold/violation_summary]
+PushedFilters: [IsNotNull(violation_number)]
+ReadSchema: struct<violation_number:int,violation_description:string,inspections_cited:bigint>
+
+(5) Filter
+Input [3]: [violation_number#17447, violation_description#17448, inspections_cited#17449L]
+Condition : isnotnull(violation_number#17447)
+
+(6) Sort
+Input [3]: [violation_number#17447, violation_description#17448, inspections_cited#17449L]
+Arguments: [violation_number#17447 ASC NULLS FIRST], false, 0
+
+(7) SortAggregate
+Input [3]: [violation_number#17447, violation_description#17448, inspections_cited#17449L]
+Keys [1]: [violation_number#17447]
+Functions [1]: [partial_max_by(violation_description#17448, inspections_cited#17449L)]
+Aggregate Attributes [2]: [valueWithExtremumOrdering#18569, extremumOrdering#18570L]
+Results [3]: [violation_number#17447, valueWithExtremumOrdering#18571, extremumOrdering#18572L]
+
+(8) Exchange
+Input [3]: [violation_number#17447, valueWithExtremumOrdering#18571, extremumOrdering#18572L]
+Arguments: hashpartitioning(violation_number#17447, 16), ENSURE_REQUIREMENTS, [plan_id=6834]
+
+(9) Sort
+Input [3]: [violation_number#17447, valueWithExtremumOrdering#18571, extremumOrdering#18572L]
+Arguments: [violation_number#17447 ASC NULLS FIRST], false, 0
+
+(10) SortAggregate
+Input [3]: [violation_number#17447, valueWithExtremumOrdering#18571, extremumOrdering#18572L]
+Keys [1]: [violation_number#17447]
+Functions [1]: [max_by(violation_description#17448, inspections_cited#17449L)]
+Aggregate Attributes [1]: [max_by(violation_description#17448, inspections_cited#17449L)#17452]
+Results [2]: [violation_number#17447, max_by(violation_description#17448, inspections_cited#17449L)#17452 AS violation_name#17451]
+
+(11) BroadcastExchange
+Input [2]: [violation_number#17447, violation_name#17451]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, true] as bigint)),false), [plan_id=6838]
+
+(12) BroadcastHashJoin
+Left keys [1]: [violation_number#17444]
+Right keys [1]: [violation_number#17447]
+Join type: Inner
+Join condition: None
+
+(13) Project
+Output [1]: [violation_name#17451]
+Input [3]: [violation_number#17444, violation_number#17447, violation_name#17451]
+
+(14) HashAggregate
+Input [1]: [violation_name#17451]
+Keys [1]: [violation_name#17451]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#18705L]
+Results [2]: [violation_name#17451, count#18706L]
+
+(15) Exchange
+Input [2]: [violation_name#17451, count#18706L]
+Arguments: hashpartitioning(violation_name#17451, 16), ENSURE_REQUIREMENTS, [plan_id=6843]
+
+(16) HashAggregate
+Input [2]: [violation_name#17451, count#18706L]
+Keys [1]: [violation_name#17451]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#18385L]
+Results [2]: [violation_name#17451, count(1)#18385L AS times_cited_in_failed_inspections#18384L]
+
+(17) TakeOrderedAndProject
+Input [2]: [violation_name#17451, times_cited_in_failed_inspections#18384L]
+Arguments: 10, [times_cited_in_failed_inspections#18384L DESC NULLS LAST], [violation_name#17451, times_cited_in_failed_inspections#18384L]
+
+(18) AdaptiveSparkPlan
+Output [2]: [violation_name#17451, times_cited_in_failed_inspections#18384L]
+Arguments: isFinalPlan=false
+
+

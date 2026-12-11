@@ -1,0 +1,142 @@
+{
+  "batches": [
+    [
+      "2010-01-01",
+      "2016-01-01"
+    ],
+    [
+      "2016-01-01",
+      "2021-01-01"
+    ],
+    [
+      "2021-01-01",
+      "2030-01-01"
+    ]
+  ],
+  "steps": [
+    {
+      "step": "batch 1",
+      "batch": 1,
+      "dates": "2010-01-01 .. 2016-01-01",
+      "mode": "initial load",
+      "batch_rows": 119079,
+      "delta_version": 0,
+      "inserted": 119079,
+      "updated": 0,
+      "table_rows": 119079,
+      "distinct_ids": 119079
+    },
+    {
+      "step": "batch 2",
+      "batch": 2,
+      "dates": "2016-01-01 .. 2021-01-01",
+      "mode": "MERGE",
+      "batch_rows": 95771,
+      "delta_version": 1,
+      "inserted": 95771,
+      "updated": 0,
+      "table_rows": 214850,
+      "distinct_ids": 214850
+    },
+    {
+      "step": "batch 3",
+      "batch": 3,
+      "dates": "2021-01-01 .. 2030-01-01",
+      "mode": "MERGE",
+      "batch_rows": 104838,
+      "delta_version": 2,
+      "inserted": 104838,
+      "updated": 0,
+      "table_rows": 319688,
+      "distinct_ids": 319688
+    },
+    {
+      "step": "RERUN batch 2",
+      "batch": 2,
+      "dates": "2016-01-01 .. 2021-01-01",
+      "mode": "MERGE",
+      "batch_rows": 95771,
+      "delta_version": 3,
+      "inserted": 0,
+      "updated": 95771,
+      "table_rows": 319688,
+      "distinct_ids": 319688
+    },
+    {
+      "step": "RERUN batch 3",
+      "batch": 3,
+      "dates": "2021-01-01 .. 2030-01-01",
+      "mode": "MERGE",
+      "batch_rows": 104838,
+      "delta_version": 4,
+      "inserted": 0,
+      "updated": 104838,
+      "table_rows": 319688,
+      "distinct_ids": 319688
+    }
+  ],
+  "final": {
+    "rows": 319688,
+    "duplicate_ids": 0
+  },
+  "plain_append_twice": {
+    "rows": 191542,
+    "distinct_ids": 95771
+  },
+  "pruning": {
+    "before_s": 0.28,
+    "after_s": 0.191,
+    "files_before": 8,
+    "files_after": 1
+  },
+  "join_sizes": {
+    "fact_rows": 1033790,
+    "dim_rows": 65
+  },
+  "broadcast": {
+    "before_s": 1.507,
+    "after_s": 1.22,
+    "result": [
+      {
+        "violation_name": "VENTILATION: ROOMS AND EQUIPMENT VENTED AS REQUIRED: PLUMBING: INSTALLED AND MAINTAINED",
+        "times_cited_in_failed_inspections": 31929
+      },
+      {
+        "violation_name": "PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN",
+        "times_cited_in_failed_inspections": 28259
+      },
+      {
+        "violation_name": "FLOORS: CONSTRUCTED PER CODE, CLEANED, GOOD REPAIR, COVING INSTALLED, DUST-LESS CLEANING METHODS USED",
+        "times_cited_in_failed_inspections": 19372
+      },
+      {
+        "violation_name": "FOOD AND NON-FOOD CONTACT EQUIPMENT UTENSILS CLEAN, FREE OF ABRASIVE DETERGENTS",
+        "times_cited_in_failed_inspections": 19023
+      },
+      {
+        "violation_name": "WALLS, CEILINGS, ATTACHED EQUIPMENT CONSTRUCTED PER CODE: GOOD REPAIR, SURFACES CLEAN AND DUST-LESS CLEANING METHODS",
+        "times_cited_in_failed_inspections": 18687
+      },
+      {
+        "violation_name": "NO EVIDENCE OF RODENT OR INSECT OUTER OPENINGS PROTECTED/RODENT PROOFED, A WRITTEN LOG SHALL BE MAINTAINED AVAILABLE TO THE INSPECTORS",
+        "times_cited_in_failed_inspections": 16437
+      },
+      {
+        "violation_name": "ADEQUATE HANDWASHING SINKS PROPERLY SUPPLIED AND ACCESSIBLE",
+        "times_cited_in_failed_inspections": 15606
+      },
+      {
+        "violation_name": "FOOD AND NON-FOOD CONTACT SURFACES PROPERLY DESIGNED, CONSTRUCTED AND MAINTAINED",
+        "times_cited_in_failed_inspections": 15255
+      },
+      {
+        "violation_name": "PREMISES MAINTAINED FREE OF LITTER, UNNECESSARY ARTICLES, CLEANING  EQUIPMENT PROPERLY STORED",
+        "times_cited_in_failed_inspections": 13158
+      },
+      {
+        "violation_name": "FOOD & NON-FOOD CONTACT SURFACES CLEANABLE, PROPERLY DESIGNED, CONSTRUCTED & USED",
+        "times_cited_in_failed_inspections": 12662
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- Sort (7)
+   +- Exchange (6)
+      +- HashAggregate (5)
+         +- Exchange (4)
+            +- HashAggregate (3)
+               +- Project (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [results#3630, inspection_year#3636]
+Batched: true
+Location: InMemoryFileIndex [file:/home/dell/chicago-food-lakehouse/data/parquet/snappy]
+PartitionFilters: [isnotnull(inspection_year#3636), (inspection_year#3636 = 2024)]
+ReadSchema: struct<results:string>
+
+(2) Project
+Output [1]: [results#3630]
+Input [2]: [results#3630, inspection_year#3636]
+
+(3) HashAggregate
+Input [1]: [results#3630]
+Keys [1]: [results#3630]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#3731L]
+Results [2]: [results#3630, count#3732L]
+
+(4) Exchange
+Input [2]: [results#3630, count#3732L]
+Arguments: hashpartitioning(results#3630, 16), ENSURE_REQUIREMENTS, [plan_id=1562]
+
+(5) HashAggregate
+Input [2]: [results#3630, count#3732L]
+Keys [1]: [results#3630]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#3730L]
+Results [2]: [results#3630, count(1)#3730L AS n#3729L]
+
+(6) Exchange
+Input [2]: [results#3630, n#3729L]
+Arguments: rangepartitioning(n#3729L DESC NULLS LAST, 16), ENSURE_REQUIREMENTS, [plan_id=1565]
+
+(7) Sort
+Input [2]: [results#3630, n#3729L]
+Arguments: [n#3729L DESC NULLS LAST], true, 0
+
+(8) AdaptiveSparkPlan
+Output [2]: [results#3630, n#3729L]
+Arguments: isFinalPlan=false
+
+

@@ -1,0 +1,350 @@
+{
+  "schema": "root\n |-- inspection_id: integer (nullable = true)\n |-- dba_name: string (nullable = true)\n |-- aka_name: string (nullable = true)\n |-- license_no: long (nullable = true)\n |-- facility_type: string (nullable = true)\n |-- risk: string (nullable = true)\n |-- address: string (nullable = true)\n |-- city: string (nullable = true)\n |-- state: string (nullable = true)\n |-- zip: string (nullable = true)\n |-- inspection_date: date (nullable = true)\n |-- inspection_type: string (nullable = true)\n |-- results: string (nullable = true)\n |-- violations: string (nullable = true)\n |-- latitude: double (nullable = true)\n |-- longitude: double (nullable = true)\n |-- location: string (nullable = true)\n |-- corrupt_record: string (nullable = true)\n |-- inspection_year: integer (nullable = true)\n",
+  "profile": {
+    "rows": 319688,
+    "distinct_ids": 319688,
+    "min_date": "2010-01-04",
+    "max_date": "2026-12-09",
+    "missing_dates": 0,
+    "malformed_rows": 0
+  },
+  "rows_per_year": [
+    {
+      "inspection_year": 2010,
+      "count": 18068
+    },
+    {
+      "inspection_year": 2011,
+      "count": 18747
+    },
+    {
+      "inspection_year": 2012,
+      "count": 18866
+    },
+    {
+      "inspection_year": 2013,
+      "count": 20947
+    },
+    {
+      "inspection_year": 2014,
+      "count": 21540
+    },
+    {
+      "inspection_year": 2015,
+      "count": 20911
+    },
+    {
+      "inspection_year": 2016,
+      "count": 22818
+    },
+    {
+      "inspection_year": 2017,
+      "count": 21587
+    },
+    {
+      "inspection_year": 2018,
+      "count": 17191
+    },
+    {
+      "inspection_year": 2019,
+      "count": 19052
+    },
+    {
+      "inspection_year": 2020,
+      "count": 15123
+    },
+    {
+      "inspection_year": 2021,
+      "count": 15868
+    },
+    {
+      "inspection_year": 2022,
+      "count": 16936
+    },
+    {
+      "inspection_year": 2023,
+      "count": 18261
+    },
+    {
+      "inspection_year": 2024,
+      "count": 19228
+    },
+    {
+      "inspection_year": 2025,
+      "count": 19205
+    },
+    {
+      "inspection_year": 2026,
+      "count": 15340
+    }
+  ],
+  "results_values": [
+    {
+      "results": "Pass",
+      "count": 165527
+    },
+    {
+      "results": "Fail",
+      "count": 61535
+    },
+    {
+      "results": "Pass w/ Conditions",
+      "count": 47284
+    },
+    {
+      "results": "Out of Business",
+      "count": 26108
+    },
+    {
+      "results": "No Entry",
+      "count": 14455
+    },
+    {
+      "results": "Not Ready",
+      "count": 4683
+    },
+    {
+      "results": "Business Not Located",
+      "count": 96
+    }
+  ],
+  "download": {
+    "source_url": "https://data.cityofchicago.org/api/v3/views/4ijn-s7e5/export.csv?accessType=DOWNLOAD",
+    "downloaded_at_utc": "2026-12-10T20:53:57+00:00",
+    "file": "food_inspections.csv",
+    "bytes": 357921318,
+    "sha256": "3ba37bf1814ec42850c5c3e0375542499d93cd66a710b316f328fa67dfcf1c94",
+    "synthetic": false
+  },
+  "subset": [
+    null,
+    null
+  ],
+  "storage": [
+    {
+      "format": "CSV",
+      "codec": "none",
+      "MB": 357.9,
+      "files": 1,
+      "write_s": null
+    },
+    {
+      "format": "Parquet",
+      "codec": "snappy",
+      "MB": 114.4,
+      "files": 17,
+      "write_s": 9.6
+    },
+    {
+      "format": "Parquet",
+      "codec": "gzip",
+      "MB": 66.7,
+      "files": 17,
+      "write_s": 9.5
+    },
+    {
+      "format": "Parquet",
+      "codec": "zstd",
+      "MB": 60.1,
+      "files": 17,
+      "write_s": 5.2
+    }
+  ],
+  "timings": [
+    {
+      "query": "Q1_results_in_year",
+      "table": "inspections_csv",
+      "median_s": 2.553
+    },
+    {
+      "query": "Q1_results_in_year",
+      "table": "inspections_snappy",
+      "median_s": 0.278
+    },
+    {
+      "query": "Q1_results_in_year",
+      "table": "inspections_gzip",
+      "median_s": 0.243
+    },
+    {
+      "query": "Q1_results_in_year",
+      "table": "inspections_zstd",
+      "median_s": 0.219
+    },
+    {
+      "query": "Q2_fail_rate_by_facility",
+      "table": "inspections_csv",
+      "median_s": 1.797
+    },
+    {
+      "query": "Q2_fail_rate_by_facility",
+      "table": "inspections_snappy",
+      "median_s": 0.277
+    },
+    {
+      "query": "Q2_fail_rate_by_facility",
+      "table": "inspections_gzip",
+      "median_s": 0.271
+    },
+    {
+      "query": "Q2_fail_rate_by_facility",
+      "table": "inspections_zstd",
+      "median_s": 0.288
+    },
+    {
+      "query": "Q3_top_fail_zips_3y",
+      "table": "inspections_csv",
+      "median_s": 1.911
+    },
+    {
+      "query": "Q3_top_fail_zips_3y",
+      "table": "inspections_snappy",
+      "median_s": 0.209
+    },
+    {
+      "query": "Q3_top_fail_zips_3y",
+      "table": "inspections_gzip",
+      "median_s": 0.156
+    },
+    {
+      "query": "Q3_top_fail_zips_3y",
+      "table": "inspections_zstd",
+      "median_s": 0.158
+    }
+  ],
+  "query_results": {
+    "Q1_results_in_year": {
+      "rows": [
+        {
+          "results": "Pass",
+          "n": 9908
+        },
+        {
+          "results": "Fail",
+          "n": 3481
+        },
+        {
+          "results": "Pass w/ Conditions",
+          "n": 2606
+        },
+        {
+          "results": "Out of Business",
+          "n": 1437
+        },
+        {
+          "results": "No Entry",
+          "n": 1381
+        },
+        {
+          "results": "Not Ready",
+          "n": 408
+        },
+        {
+          "results": "Business Not Located",
+          "n": 7
+        }
+      ],
+      "same_on_all_tables": true
+    },
+    "Q2_fail_rate_by_facility": {
+      "rows": [
+        {
+          "facility_type": "Restaurant",
+          "n": 217070,
+          "fail_rate": 0.1864
+        },
+        {
+          "facility_type": "Grocery Store",
+          "n": 38210,
+          "fail_rate": 0.2255
+        },
+        {
+          "facility_type": "School",
+          "n": 19893,
+          "fail_rate": 0.2173
+        },
+        {
+          "facility_type": "Children's Services Facility",
+          "n": 7981,
+          "fail_rate": 0.1683
+        },
+        {
+          "facility_type": null,
+          "n": 5365,
+          "fail_rate": 0.0734
+        },
+        {
+          "facility_type": "Bakery",
+          "n": 4595,
+          "fail_rate": 0.2115
+        },
+        {
+          "facility_type": "Daycare Above and Under 2 Years",
+          "n": 4203,
+          "fail_rate": 0.1861
+        },
+        {
+          "facility_type": "Daycare (2 - 6 Years)",
+          "n": 3289,
+          "fail_rate": 0.1946
+        },
+        {
+          "facility_type": "Long Term Care",
+          "n": 2460,
+          "fail_rate": 0.2321
+        },
+        {
+          "facility_type": "Catering",
+          "n": 1982,
+          "fail_rate": 0.1478
+        }
+      ],
+      "same_on_all_tables": true
+    },
+    "Q3_top_fail_zips_3y": {
+      "rows": [
+        {
+          "zip": "60617",
+          "fails": 463
+        },
+        {
+          "zip": "60608",
+          "fails": 435
+        },
+        {
+          "zip": "60614",
+          "fails": 430
+        },
+        {
+          "zip": "60616",
+          "fails": 411
+        },
+        {
+          "zip": "60639",
+          "fails": 383
+        },
+        {
+          "zip": "60647",
+          "fails": 371
+        },
+        {
+          "zip": "60625",
+          "fails": 355
+        },
+        {
+          "zip": "60622",
+          "fails": 319
+        },
+        {
+          "zip": "60620",
+          "fails": 311
+        },
+        {
+          "zip": "60632",
+          "fails": 299
+        }
+      ],
+      "same_on_all_tables": true
+    }
+  }
+}

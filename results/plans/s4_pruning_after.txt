@@ -1,0 +1,59 @@
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- Exchange (5)
+            +- HashAggregate (4)
+               +- Project (3)
+                  +- Filter (2)
+                     +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [facility_type#17384, results#17392, inspection_year#17398]
+Batched: true
+Location: InMemoryFileIndex [file:/home/dell/chicago-food-lakehouse/data/parquet/snappy]
+PartitionFilters: [isnotnull(inspection_year#17398), (inspection_year#17398 = 2024)]
+PushedFilters: [IsNotNull(results), EqualTo(results,Fail)]
+ReadSchema: struct<facility_type:string,results:string>
+
+(2) Filter
+Input [3]: [facility_type#17384, results#17392, inspection_year#17398]
+Condition : (isnotnull(results#17392) AND (results#17392 = Fail))
+
+(3) Project
+Output [1]: [facility_type#17384]
+Input [3]: [facility_type#17384, results#17392, inspection_year#17398]
+
+(4) HashAggregate
+Input [1]: [facility_type#17384]
+Keys [1]: [facility_type#17384]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#17405L]
+Results [2]: [facility_type#17384, count#17406L]
+
+(5) Exchange
+Input [2]: [facility_type#17384, count#17406L]
+Arguments: hashpartitioning(facility_type#17384, 16), ENSURE_REQUIREMENTS, [plan_id=5500]
+
+(6) HashAggregate
+Input [2]: [facility_type#17384, count#17406L]
+Keys [1]: [facility_type#17384]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#17402L]
+Results [2]: [facility_type#17384, count(1)#17402L AS fails#17401L]
+
+(7) Exchange
+Input [2]: [facility_type#17384, fails#17401L]
+Arguments: rangepartitioning(fails#17401L DESC NULLS LAST, 16), ENSURE_REQUIREMENTS, [plan_id=5503]
+
+(8) Sort
+Input [2]: [facility_type#17384, fails#17401L]
+Arguments: [fails#17401L DESC NULLS LAST], true, 0
+
+(9) AdaptiveSparkPlan
+Output [2]: [facility_type#17384, fails#17401L]
+Arguments: isFinalPlan=false
+
+

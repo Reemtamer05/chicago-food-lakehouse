@@ -1,0 +1,57 @@
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- Exchange (5)
+            +- HashAggregate (4)
+               +- Project (3)
+                  +- Filter (2)
+                     +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [2]: [inspection_date#3607, results#3609]
+Batched: false
+Location: InMemoryFileIndex [file:/home/dell/chicago-food-lakehouse/data/raw/food_inspections.csv]
+ReadSchema: struct<inspection_date:string,results:string>
+
+(2) Filter
+Input [2]: [inspection_date#3607, results#3609]
+Condition : (year(cast(gettimestamp(inspection_date#3607, MM/dd/yyyy, TimestampType, try_to_timestamp, Some(America/Chicago), false) as date)) = 2024)
+
+(3) Project
+Output [1]: [results#3609]
+Input [2]: [inspection_date#3607, results#3609]
+
+(4) HashAggregate
+Input [1]: [results#3609]
+Keys [1]: [results#3609]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#3707L]
+Results [2]: [results#3609, count#3708L]
+
+(5) Exchange
+Input [2]: [results#3609, count#3708L]
+Arguments: hashpartitioning(results#3609, 16), ENSURE_REQUIREMENTS, [plan_id=1080]
+
+(6) HashAggregate
+Input [2]: [results#3609, count#3708L]
+Keys [1]: [results#3609]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#3706L]
+Results [2]: [results#3609, count(1)#3706L AS n#3705L]
+
+(7) Exchange
+Input [2]: [results#3609, n#3705L]
+Arguments: rangepartitioning(n#3705L DESC NULLS LAST, 16), ENSURE_REQUIREMENTS, [plan_id=1083]
+
+(8) Sort
+Input [2]: [results#3609, n#3705L]
+Arguments: [n#3705L DESC NULLS LAST], true, 0
+
+(9) AdaptiveSparkPlan
+Output [2]: [results#3609, n#3705L]
+Arguments: isFinalPlan=false
+
+

@@ -1,0 +1,9 @@
+# dataset and generated data
+data/
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+__pycache__/
+.venv/
+.ipynb_checkpoints/

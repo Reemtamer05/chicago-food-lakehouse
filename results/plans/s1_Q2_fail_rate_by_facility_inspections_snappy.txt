@@ -1,0 +1,47 @@
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- TakeOrderedAndProject (6)
+   +- HashAggregate (5)
+      +- Exchange (4)
+         +- HashAggregate (3)
+            +- Project (2)
+               +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [facility_type#3622, results#3630, inspection_year#3636]
+Batched: true
+Location: InMemoryFileIndex [file:/home/dell/chicago-food-lakehouse/data/parquet/snappy]
+ReadSchema: struct<facility_type:string,results:string>
+
+(2) Project
+Output [2]: [facility_type#3622, results#3630]
+Input [3]: [facility_type#3622, results#3630, inspection_year#3636]
+
+(3) HashAggregate
+Input [2]: [facility_type#3622, results#3630]
+Keys [1]: [facility_type#3622]
+Functions [2]: [partial_count(1), partial_avg(CASE WHEN (results#3630 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count#3943L, sum#3944, count#3945L]
+Results [4]: [facility_type#3622, count#3946L, sum#3947, count#3948L]
+
+(4) Exchange
+Input [4]: [facility_type#3622, count#3946L, sum#3947, count#3948L]
+Arguments: hashpartitioning(facility_type#3622, 16), ENSURE_REQUIREMENTS, [plan_id=3138]
+
+(5) HashAggregate
+Input [4]: [facility_type#3622, count#3946L, sum#3947, count#3948L]
+Keys [1]: [facility_type#3622]
+Functions [2]: [count(1), avg(CASE WHEN (results#3630 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [2]: [count(1)#3941L, avg(CASE WHEN (results#3630 = Fail) THEN 1 ELSE 0 END)#3942]
+Results [3]: [facility_type#3622, count(1)#3941L AS n#3939L, round(avg(CASE WHEN (results#3630 = Fail) THEN 1 ELSE 0 END)#3942, 4) AS fail_rate#3940]
+
+(6) TakeOrderedAndProject
+Input [3]: [facility_type#3622, n#3939L, fail_rate#3940]
+Arguments: 10, [n#3939L DESC NULLS LAST, facility_type#3622 ASC NULLS FIRST], [facility_type#3622, n#3939L, fail_rate#3940]
+
+(7) AdaptiveSparkPlan
+Output [3]: [facility_type#3622, n#3939L, fail_rate#3940]
+Arguments: isFinalPlan=false
+
+

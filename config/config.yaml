@@ -1,0 +1,39 @@
+# Pipeline configuration. Relative paths are resolved from the repository root.
+
+dataset:
+  url: "https://data.cityofchicago.org/api/v3/views/4ijn-s7e5/export.csv?accessType=DOWNLOAD"
+  # optional date subset (yyyy-MM-dd); null = full dataset
+  subset_start_date: null
+  subset_end_date: null
+
+paths:
+  raw_csv: data/raw/food_inspections.csv
+  download_metadata: data/raw/download_metadata.json
+  parquet: data/parquet          # data/parquet/<codec>/ and data/parquet/no_partition/
+  delta: data/delta              # bronze/, silver/, gold/, demo/, incremental/
+  results: results               # metrics (JSON), query plans, figures
+
+parquet:
+  codecs: [snappy, gzip, zstd]
+  main_codec: snappy             # copy used downstream
+
+benchmark:
+  runs: 3                        # timed runs per query (median), after one warm-up
+  analysis_year: 2024
+
+incremental:                     # date batches: [start, end)
+  batches:
+    - ["2010-01-01", "2016-01-01"]
+    - ["2016-01-01", "2021-01-01"]
+    - ["2021-01-01", "2030-01-01"]
+
+spark:
+  master: "local[*]"
+  conf:
+    spark.driver.memory: "2g"
+    spark.sql.shuffle.partitions: "16"
+    spark.sql.adaptive.enabled: "true"
+    spark.sql.ansi.enabled: "false"
+    spark.sql.legacy.timeParserPolicy: "CORRECTED"
+    spark.sql.session.timeZone: "America/Chicago"
+    spark.ui.showConsoleProgress: "false"

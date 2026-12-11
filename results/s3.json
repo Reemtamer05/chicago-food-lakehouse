@@ -1,0 +1,609 @@
+{
+  "kpis": [
+    {
+      "kpi": "Fail rate (%)",
+      "value": 22.43,
+      "definition": "Fail / (Pass + Pass with Conditions + Fail)"
+    },
+    {
+      "kpi": "Pass-with-conditions rate (%)",
+      "value": 17.24,
+      "definition": "Pass with Conditions / outcome inspections"
+    },
+    {
+      "kpi": "Average violations per inspection",
+      "value": 3.75,
+      "definition": "Mean number of violations listed, outcome inspections"
+    },
+    {
+      "kpi": "Re-inspection pass rate (%)",
+      "value": 90.23,
+      "definition": "Re-inspections ending Pass or Pass with Conditions / all re-inspections"
+    },
+    {
+      "kpi": "Repeat-failure rate (%)",
+      "value": 50.88,
+      "definition": "Businesses (license) that failed 2+ times / businesses that failed at least once"
+    }
+  ],
+  "by_year": [
+    {
+      "inspection_year": 2010,
+      "inspections": 17382,
+      "pass": 11454,
+      "pass_with_conditions": 1425,
+      "fail": 4503,
+      "fail_pct": 25.91,
+      "avg_violations": 3.13
+    },
+    {
+      "inspection_year": 2011,
+      "inspections": 17584,
+      "pass": 11713,
+      "pass_with_conditions": 1516,
+      "fail": 4355,
+      "fail_pct": 24.77,
+      "avg_violations": 3.43
+    },
+    {
+      "inspection_year": 2012,
+      "inspections": 16018,
+      "pass": 10845,
+      "pass_with_conditions": 1531,
+      "fail": 3642,
+      "fail_pct": 22.74,
+      "avg_violations": 3.56
+    },
+    {
+      "inspection_year": 2013,
+      "inspections": 17068,
+      "pass": 11964,
+      "pass_with_conditions": 1755,
+      "fail": 3349,
+      "fail_pct": 19.62,
+      "avg_violations": 3.43
+    },
+    {
+      "inspection_year": 2014,
+      "inspections": 18621,
+      "pass": 12593,
+      "pass_with_conditions": 2309,
+      "fail": 3719,
+      "fail_pct": 19.97,
+      "avg_violations": 3.59
+    },
+    {
+      "inspection_year": 2015,
+      "inspections": 17892,
+      "pass": 12127,
+      "pass_with_conditions": 2158,
+      "fail": 3607,
+      "fail_pct": 20.16,
+      "avg_violations": 3.63
+    },
+    {
+      "inspection_year": 2016,
+      "inspections": 19860,
+      "pass": 12928,
+      "pass_with_conditions": 2634,
+      "fail": 4298,
+      "fail_pct": 21.64,
+      "avg_violations": 3.41
+    },
+    {
+      "inspection_year": 2017,
+      "inspections": 18499,
+      "pass": 12239,
+      "pass_with_conditions": 2139,
+      "fail": 4121,
+      "fail_pct": 22.28,
+      "avg_violations": 3.34
+    },
+    {
+      "inspection_year": 2018,
+      "inspections": 14849,
+      "pass": 6371,
+      "pass_with_conditions": 5160,
+      "fail": 3318,
+      "fail_pct": 22.34,
+      "avg_violations": 4.41
+    },
+    {
+      "inspection_year": 2019,
+      "inspections": 16121,
+      "pass": 4568,
+      "pass_with_conditions": 7941,
+      "fail": 3612,
+      "fail_pct": 22.41,
+      "avg_violations": 5.5
+    },
+    {
+      "inspection_year": 2020,
+      "inspections": 12600,
+      "pass": 5736,
+      "pass_with_conditions": 3929,
+      "fail": 2935,
+      "fail_pct": 23.29,
+      "avg_violations": 4.32
+    },
+    {
+      "inspection_year": 2021,
+      "inspections": 13139,
+      "pass": 6919,
+      "pass_with_conditions": 3185,
+      "fail": 3035,
+      "fail_pct": 23.1,
+      "avg_violations": 4.11
+    },
+    {
+      "inspection_year": 2022,
+      "inspections": 14286,
+      "pass": 8229,
+      "pass_with_conditions": 2503,
+      "fail": 3554,
+      "fail_pct": 24.88,
+      "avg_violations": 3.81
+    },
+    {
+      "inspection_year": 2023,
+      "inspections": 15413,
+      "pass": 9224,
+      "pass_with_conditions": 2354,
+      "fail": 3835,
+      "fail_pct": 24.88,
+      "avg_violations": 3.88
+    },
+    {
+      "inspection_year": 2024,
+      "inspections": 15995,
+      "pass": 9908,
+      "pass_with_conditions": 2606,
+      "fail": 3481,
+      "fail_pct": 21.76,
+      "avg_violations": 3.76
+    },
+    {
+      "inspection_year": 2025,
+      "inspections": 16060,
+      "pass": 10388,
+      "pass_with_conditions": 2281,
+      "fail": 3391,
+      "fail_pct": 21.11,
+      "avg_violations": 3.53
+    },
+    {
+      "inspection_year": 2026,
+      "inspections": 12959,
+      "pass": 8321,
+      "pass_with_conditions": 1858,
+      "fail": 2780,
+      "fail_pct": 21.45,
+      "avg_violations": 3.36
+    }
+  ],
+  "by_risk": [
+    {
+      "risk_category": "All",
+      "inspections": 6,
+      "pass": 1,
+      "pass_with_conditions": 0,
+      "fail": 5,
+      "fail_pct": 83.33,
+      "avg_violations": 0.0
+    },
+    {
+      "risk_category": "Unknown",
+      "inspections": 36,
+      "pass": 14,
+      "pass_with_conditions": 0,
+      "fail": 22,
+      "fail_pct": 61.11,
+      "avg_violations": 0.19
+    },
+    {
+      "risk_category": "Low",
+      "inspections": 17791,
+      "pass": 10526,
+      "pass_with_conditions": 2099,
+      "fail": 5166,
+      "fail_pct": 29.04,
+      "avg_violations": 2.64
+    },
+    {
+      "risk_category": "Medium",
+      "inspections": 47779,
+      "pass": 28619,
+      "pass_with_conditions": 8403,
+      "fail": 10757,
+      "fail_pct": 22.51,
+      "avg_violations": 3.44
+    },
+    {
+      "risk_category": "High",
+      "inspections": 208734,
+      "pass": 126367,
+      "pass_with_conditions": 36782,
+      "fail": 45585,
+      "fail_pct": 21.84,
+      "avg_violations": 3.92
+    }
+  ],
+  "by_facility": [
+    {
+      "facility_type": "Restaurant",
+      "inspections": 186444,
+      "pass": 110454,
+      "pass_with_conditions": 35531,
+      "fail": 40459,
+      "fail_pct": 21.7,
+      "avg_violations": 3.99
+    },
+    {
+      "facility_type": "Grocery Store",
+      "inspections": 33021,
+      "pass": 18917,
+      "pass_with_conditions": 5487,
+      "fail": 8617,
+      "fail_pct": 26.1,
+      "avg_violations": 3.98
+    },
+    {
+      "facility_type": "School",
+      "inspections": 19348,
+      "pass": 13223,
+      "pass_with_conditions": 1802,
+      "fail": 4323,
+      "fail_pct": 22.34,
+      "avg_violations": 2.82
+    },
+    {
+      "facility_type": "Children's Services Facility",
+      "inspections": 7404,
+      "pass": 5131,
+      "pass_with_conditions": 930,
+      "fail": 1343,
+      "fail_pct": 18.14,
+      "avg_violations": 2.38
+    },
+    {
+      "facility_type": "Bakery",
+      "inspections": 3950,
+      "pass": 2346,
+      "pass_with_conditions": 632,
+      "fail": 972,
+      "fail_pct": 24.61,
+      "avg_violations": 4.29
+    },
+    {
+      "facility_type": "Daycare Above And Under 2 Years",
+      "inspections": 3912,
+      "pass": 2708,
+      "pass_with_conditions": 422,
+      "fail": 782,
+      "fail_pct": 19.99,
+      "avg_violations": 2.79
+    },
+    {
+      "facility_type": "Daycare (2 - 6 Years)",
+      "inspections": 2865,
+      "pass": 2001,
+      "pass_with_conditions": 224,
+      "fail": 640,
+      "fail_pct": 22.34,
+      "avg_violations": 2.53
+    },
+    {
+      "facility_type": "Long Term Care",
+      "inspections": 2318,
+      "pass": 1343,
+      "pass_with_conditions": 404,
+      "fail": 571,
+      "fail_pct": 24.63,
+      "avg_violations": 4.03
+    },
+    {
+      "facility_type": "Catering",
+      "inspections": 1573,
+      "pass": 1033,
+      "pass_with_conditions": 247,
+      "fail": 293,
+      "fail_pct": 18.63,
+      "avg_violations": 3.31
+    },
+    {
+      "facility_type": "Mobile Food Preparer",
+      "inspections": 1199,
+      "pass": 725,
+      "pass_with_conditions": 142,
+      "fail": 332,
+      "fail_pct": 27.69,
+      "avg_violations": 2.12
+    }
+  ],
+  "by_zip_highest": [
+    {
+      "zip": "60619",
+      "inspections": 5384,
+      "pass": 3017,
+      "pass_with_conditions": 767,
+      "fail": 1600,
+      "fail_pct": 29.72,
+      "avg_violations": 4.41
+    },
+    {
+      "zip": "60628",
+      "inspections": 4908,
+      "pass": 2755,
+      "pass_with_conditions": 761,
+      "fail": 1392,
+      "fail_pct": 28.36,
+      "avg_violations": 4.26
+    },
+    {
+      "zip": "60620",
+      "inspections": 5218,
+      "pass": 2961,
+      "pass_with_conditions": 783,
+      "fail": 1474,
+      "fail_pct": 28.25,
+      "avg_violations": 4.76
+    },
+    {
+      "zip": "60651",
+      "inspections": 3824,
+      "pass": 2201,
+      "pass_with_conditions": 545,
+      "fail": 1078,
+      "fail_pct": 28.19,
+      "avg_violations": 3.92
+    },
+    {
+      "zip": "60636",
+      "inspections": 3115,
+      "pass": 1835,
+      "pass_with_conditions": 412,
+      "fail": 868,
+      "fail_pct": 27.87,
+      "avg_violations": 4.03
+    },
+    {
+      "zip": "60621",
+      "inspections": 2359,
+      "pass": 1407,
+      "pass_with_conditions": 300,
+      "fail": 652,
+      "fail_pct": 27.64,
+      "avg_violations": 4.02
+    },
+    {
+      "zip": "60644",
+      "inspections": 3300,
+      "pass": 1947,
+      "pass_with_conditions": 457,
+      "fail": 896,
+      "fail_pct": 27.15,
+      "avg_violations": 4.05
+    },
+    {
+      "zip": "60624",
+      "inspections": 2879,
+      "pass": 1699,
+      "pass_with_conditions": 401,
+      "fail": 779,
+      "fail_pct": 27.06,
+      "avg_violations": 3.75
+    },
+    {
+      "zip": "60639",
+      "inspections": 7255,
+      "pass": 4030,
+      "pass_with_conditions": 1296,
+      "fail": 1929,
+      "fail_pct": 26.59,
+      "avg_violations": 4.22
+    },
+    {
+      "zip": "60623",
+      "inspections": 6387,
+      "pass": 3774,
+      "pass_with_conditions": 930,
+      "fail": 1683,
+      "fail_pct": 26.35,
+      "avg_violations": 4.34
+    }
+  ],
+  "by_zip_lowest": [
+    {
+      "zip": "60666",
+      "inspections": 3884,
+      "pass": 2663,
+      "pass_with_conditions": 736,
+      "fail": 485,
+      "fail_pct": 12.49,
+      "avg_violations": 2.87
+    },
+    {
+      "zip": "60606",
+      "inspections": 4288,
+      "pass": 2756,
+      "pass_with_conditions": 924,
+      "fail": 608,
+      "fail_pct": 14.18,
+      "avg_violations": 2.88
+    },
+    {
+      "zip": "60638",
+      "inspections": 3801,
+      "pass": 2763,
+      "pass_with_conditions": 485,
+      "fail": 553,
+      "fail_pct": 14.55,
+      "avg_violations": 2.89
+    },
+    {
+      "zip": "60601",
+      "inspections": 4647,
+      "pass": 3136,
+      "pass_with_conditions": 810,
+      "fail": 701,
+      "fail_pct": 15.09,
+      "avg_violations": 3.05
+    },
+    {
+      "zip": "60604",
+      "inspections": 1681,
+      "pass": 1112,
+      "pass_with_conditions": 309,
+      "fail": 260,
+      "fail_pct": 15.47,
+      "avg_violations": 2.91
+    }
+  ],
+  "top_violations": [
+    {
+      "violation_number": 34,
+      "violation_description": "FLOORS: CONSTRUCTED PER CODE, CLEANED, GOOD REPAIR, COVING INSTALLED, DUST-LESS CLEANING METHODS USED",
+      "inspections_cited": 70538,
+      "fail_pct_when_cited": 27.07
+    },
+    {
+      "violation_number": 35,
+      "violation_description": "WALLS, CEILINGS, ATTACHED EQUIPMENT CONSTRUCTED PER CODE: GOOD REPAIR, SURFACES CLEAN AND DUST-LESS CLEANING METHODS",
+      "inspections_cited": 63479,
+      "fail_pct_when_cited": 28.28
+    },
+    {
+      "violation_number": 33,
+      "violation_description": "FOOD AND NON-FOOD CONTACT EQUIPMENT UTENSILS CLEAN, FREE OF ABRASIVE DETERGENTS",
+      "inspections_cited": 61851,
+      "fail_pct_when_cited": 26.24
+    },
+    {
+      "violation_number": 55,
+      "violation_description": "PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN",
+      "inspections_cited": 58194,
+      "fail_pct_when_cited": 32.67
+    },
+    {
+      "violation_number": 32,
+      "violation_description": "FOOD AND NON-FOOD CONTACT SURFACES PROPERLY DESIGNED, CONSTRUCTED AND MAINTAINED",
+      "inspections_cited": 52916,
+      "fail_pct_when_cited": 27.49
+    },
+    {
+      "violation_number": 38,
+      "violation_description": "VENTILATION: ROOMS AND EQUIPMENT VENTED AS REQUIRED: PLUMBING: INSTALLED AND MAINTAINED",
+      "inspections_cited": 52831,
+      "fail_pct_when_cited": 28.77
+    },
+    {
+      "violation_number": 41,
+      "violation_description": "PREMISES MAINTAINED FREE OF LITTER, UNNECESSARY ARTICLES, CLEANING  EQUIPMENT PROPERLY STORED",
+      "inspections_cited": 32974,
+      "fail_pct_when_cited": 32.16
+    },
+    {
+      "violation_number": 47,
+      "violation_description": "FOOD & NON-FOOD CONTACT SURFACES CLEANABLE, PROPERLY DESIGNED, CONSTRUCTED & USED",
+      "inspections_cited": 30777,
+      "fail_pct_when_cited": 31.77
+    },
+    {
+      "violation_number": 49,
+      "violation_description": "NON-FOOD/FOOD CONTACT SURFACES CLEAN",
+      "inspections_cited": 29119,
+      "fail_pct_when_cited": 33.72
+    },
+    {
+      "violation_number": 51,
+      "violation_description": "PLUMBING INSTALLED; PROPER BACKFLOW DEVICES",
+      "inspections_cited": 26656,
+      "fail_pct_when_cited": 32.6
+    }
+  ],
+  "violations_linked_to_fail": [
+    {
+      "violation_number": 18,
+      "violation_description": "NO EVIDENCE OF RODENT OR INSECT OUTER OPENINGS PROTECTED/RODENT PROOFED, A WRITTEN LOG SHALL BE MAINTAINED AVAILABLE TO THE INSPECTORS",
+      "inspections_cited": 16836,
+      "fail_pct_when_cited": 97.48
+    },
+    {
+      "violation_number": 24,
+      "violation_description": "DISH WASHING FACILITIES: PROPERLY DESIGNED, CONSTRUCTED, MAINTAINED, INSTALLED, LOCATED AND OPERATED",
+      "inspections_cited": 3211,
+      "fail_pct_when_cited": 93.21
+    },
+    {
+      "violation_number": 26,
+      "violation_description": "ADEQUATE NUMBER, CONVENIENT, ACCESSIBLE, PROPERLY DESIGNED AND INSTALLED",
+      "inspections_cited": 1429,
+      "fail_pct_when_cited": 93.08
+    },
+    {
+      "violation_number": 22,
+      "violation_description": "DISH MACHINES: PROVIDED WITH ACCURATE THERMOMETERS, CHEMICAL TEST KITS AND SUITABLE GAUGE COCK",
+      "inspections_cited": 1129,
+      "fail_pct_when_cited": 92.03
+    },
+    {
+      "violation_number": 29,
+      "violation_description": "PREVIOUS MINOR VIOLATION(S) CORRECTED 7-42-090",
+      "inspections_cited": 6047,
+      "fail_pct_when_cited": 91.7
+    },
+    {
+      "violation_number": 19,
+      "violation_description": "OUTSIDE GARBAGE WASTE GREASE AND STORAGE AREA; CLEAN, RODENT PROOF, ALL CONTAINERS COVERED",
+      "inspections_cited": 4246,
+      "fail_pct_when_cited": 91.5
+    },
+    {
+      "violation_number": 59,
+      "violation_description": "PREVIOUS PRIORITY FOUNDATION VIOLATION CORRECTED",
+      "inspections_cited": 1877,
+      "fail_pct_when_cited": 89.49
+    },
+    {
+      "violation_number": 9,
+      "violation_description": "WATER SOURCE: SAFE, HOT & COLD UNDER CITY PRESSURE",
+      "inspections_cited": 1644,
+      "fail_pct_when_cited": 81.59
+    },
+    {
+      "violation_number": 50,
+      "violation_description": "HOT & COLD WATER AVAILABLE; ADEQUATE PRESSURE",
+      "inspections_cited": 1503,
+      "fail_pct_when_cited": 80.04
+    },
+    {
+      "violation_number": 11,
+      "violation_description": "ADEQUATE NUMBER, CONVENIENT, ACCESSIBLE, DESIGNED, AND MAINTAINED",
+      "inspections_cited": 3580,
+      "fail_pct_when_cited": 79.45
+    }
+  ],
+  "violations_by_result": [
+    {
+      "results": "Pass",
+      "inspections": 165527,
+      "avg_violations": 2.39
+    },
+    {
+      "results": "Pass with Conditions",
+      "inspections": 47284,
+      "avg_violations": 5.25
+    },
+    {
+      "results": "Fail",
+      "inspections": 61535,
+      "avg_violations": 6.25
+    }
+  ],
+  "findings": [
+    "Time: the fail rate was highest in 2010 (25.91%) and lowest in 2013 (19.62%); the overall rate is 22.43% (table by_year, Figure 1).",
+    "Risk: high-risk establishments fail 21.84% of inspections and low-risk ones 29.04% (table by_risk, Figure 2).",
+    "Location: among zip codes with 500+ inspections, 60619 has the highest fail rate (29.72%) and 60666 the lowest (12.49%).",
+    "Violations: failed inspections list 6.25 violations on average vs 2.39 for passed ones; when violation #18 (NO EVIDENCE OF RODENT OR INSECT OUTER OPENINGS PROTECTED/ROD) is cited, 97.48% of inspections fail. The most cited violation is #34 (FLOORS: CONSTRUCTED PER CODE, CLEANED, GOOD REPAIR, COVING I), in 70,538 inspections (Figure 3)."
+  ]
+}
